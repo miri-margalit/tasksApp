@@ -1,0 +1,89 @@
+/* רקע כהה */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* קופסת הפופאפ */
+.popup {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  width: 320px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* כותרת */
+.popup h2 {
+  margin-bottom: 15px;
+}
+
+/* תוויות */
+.popup label {
+  align-self: flex-start;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* שדות */
+.popup input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+/* הודעת שגיאה */
+.error {
+  color: red;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* כפתורים */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+/* כפתור Add */
+button[type="submit"] {
+  background: #4caf50;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+/* כפתור Cancel */
+button[type="button"] {
+  background: #e53935;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+/* אפקט hover */
+button:hover {
+  opacity: 0.9;
+}

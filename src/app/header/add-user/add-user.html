@@ -1,0 +1,265 @@
+<div class="overlay">
+
+  <div class="popup">
+
+    <h2>Add User</h2>
+
+    <form
+      [formGroup]="form"
+      (ngSubmit)="onSubmit()"
+    >
+
+      <!-- Name -->
+
+      <div formGroupName="name">
+
+        <!-- First Name -->
+
+        <div>
+
+          <label>First Name</label>
+
+          <input
+            type="text"
+            formControlName="first"
+          >
+
+          @if(
+            form.get('name.first')?.touched &&
+            form.get('name.first')?.invalid
+          ){
+
+            @if(form.get('name.first')?.errors?.['required']){
+
+              <small class="error">
+                First name is required
+              </small>
+
+            }
+
+            @if(form.get('name.first')?.errors?.['maxlength']){
+
+              <small class="error">
+                Maximum 18 characters
+              </small>
+
+            }
+
+          }
+
+        </div>
+
+        <!-- Last Name -->
+
+        <div>
+
+          <label>Last Name</label>
+
+          <input
+            type="text"
+            formControlName="last"
+          >
+
+          @if(
+            form.get('name.last')?.touched &&
+            form.get('name.last')?.invalid
+          ){
+
+            @if(form.get('name.last')?.errors?.['required']){
+
+              <small class="error">
+                Last name is required
+              </small>
+
+            }
+
+            @if(form.get('name.last')?.errors?.['maxlength']){
+
+              <small class="error">
+                Maximum 18 characters
+              </small>
+
+            }
+
+          }
+
+        </div>
+
+      </div>
+
+      <!-- Email -->
+
+      <div>
+
+        <label>Email</label>
+
+        <input
+          type="email"
+          formControlName="email"
+        >
+
+        @if(
+          form.get('email')?.touched &&
+          form.get('email')?.invalid
+        ){
+
+          @if(form.get('email')?.errors?.['required']){
+
+            <small class="error">
+              Email is required
+            </small>
+
+          }
+
+          @if(form.get('email')?.errors?.['email']){
+
+            <small class="error">
+              Invalid email
+            </small>
+
+          }
+
+        }
+
+      </div>
+
+      <!-- Credentials -->
+
+      <div formGroupName="credentails">
+
+        <!-- Password -->
+
+        <div>
+
+          <label>Password</label>
+
+          <input
+            type="password"
+            formControlName="password"
+          >
+
+          @if(
+            form.get('credentails.password')?.touched &&
+            form.get('credentails.password')?.invalid
+          ){
+
+            @if(form.get('credentails.password')?.errors?.['required']){
+
+              <small class="error">
+                Password is required
+              </small>
+
+            }
+
+            @if(form.get('credentails.password')?.errors?.['minlength']){
+
+              <small class="error">
+                Minimum 8 characters
+              </small>
+
+            }
+
+            @if(form.get('credentails.password')?.errors?.['pattern']){
+
+              <small class="error">
+                Must contain uppercase, lowercase and number
+              </small>
+
+            }
+
+          }
+
+        </div>
+
+        <!-- Confirm Password -->
+
+        <div>
+
+          <label>Confirm Password</label>
+
+          <input
+            type="password"
+            formControlName="confirmPassword"
+          >
+
+          @if(
+            form.get('credentails.confirmPassword')?.touched &&
+            form.get('credentails.confirmPassword')?.invalid
+          ){
+
+            @if(form.get('credentails.confirmPassword')?.errors?.['required']){
+
+              <small class="error">
+                Confirm password is required
+              </small>
+
+            }
+
+          }
+
+          @if(
+            form.get('credentails')?.errors?.['passwordsMismatch']
+            &&
+            form.get('credentails.confirmPassword')?.touched
+          ){
+
+            <small class="error">
+              Passwords do not match
+            </small>
+
+          }
+
+        </div>
+
+      </div>
+
+      <!-- Categories -->
+
+      <div formArrayName="categories" class="categories">
+
+        <p>Categories</p>
+
+        @for(category of categoriesList; track $index){
+
+          <label class="checkbox-label">
+
+            <input
+              type="checkbox"
+              [formControlName]="$index"
+            >
+
+            {{ category }}
+
+          </label>
+
+        }
+
+      </div>
+
+      <!-- Buttons -->
+
+      <div class="buttons">
+
+        
+
+        <button
+          type="submit"
+          [disabled]="form.invalid"
+        >
+          Add User
+        </button>
+
+        <button
+          type="button"
+          (click)="onCancel()"
+        >
+          Cancel
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

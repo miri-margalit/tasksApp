@@ -1,0 +1,28 @@
+ul {
+  list-style: none;
+  padding: 0;
+  max-width: 300px;
+  margin: 0 auto 30px auto;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: white;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+li:hover {
+  transform: scale(1.02);
+  background: #eaf2ff;
+}
+
+li img {
+  border-radius: 50%;
+}

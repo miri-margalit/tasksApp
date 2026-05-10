@@ -1,0 +1,9 @@
+<ul>
+    
+    @for(user of usersList(); track $index){
+        <li (click)="selectUser(user)">
+            <img [src]="user.img" width="50" height="50">
+            {{ user.firstName }}
+        </li>
+    }
+</ul>

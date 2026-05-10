@@ -1,0 +1,39 @@
+<div class="tasks-container">
+
+  @if(!selectedUser()){
+    <p class="empty">No user selected</p>
+  }
+
+  @else if (getUserTasks().length == 0) {
+    <p class="empty">No tasks</p>
+  }
+
+  @else {
+    @for (task of getUserTasks(); track task.id) {
+      <div class="task-card">
+        <h3>{{ task.title }}</h3>
+        <p>{{ task.description }}</p>
+        <span>{{ task.dueDate }}</span>
+
+        <button (click)="completeTask(task.id)">
+          Complete
+        </button>
+      </div>
+    }
+  }
+
+  @if(selectedUser()){
+    <button class="add-btn" (click)="openForm(true)">
+      + Add Task
+    </button>
+  }
+
+  @if(showForm()){
+    <app-add-task
+      [selectedUser]="selectedUser()"
+      (taskAdded)="addTask($event)"
+      (cancel)="closeForm()">
+    </app-add-task>
+  }
+
+</div>

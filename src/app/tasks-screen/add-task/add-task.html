@@ -1,0 +1,22 @@
+<div class="overlay">
+
+  <form #addtask="ngForm" (ngSubmit)="add(addtask)" class="popup">
+
+    <h3>Add Task</h3>
+
+    <input type="text" name="title" ngModel required placeholder="Title">
+    <input type="text" name="description" ngModel required placeholder="Description">
+    <input type="date" name="dueDate" ngModel required>
+
+    @if (dateError()) {
+      <p class="error">Invalid date</p>
+    }
+
+    <div class="buttons">
+      <button type="submit">Add</button>
+      <button type="button" (click)="cancelForm(addtask)">Cancel</button>
+    </div>
+
+  </form>
+
+</div>

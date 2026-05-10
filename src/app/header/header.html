@@ -1,0 +1,15 @@
+<div class="header">
+  <h1>Task Management App</h1>
+  <p>Manage your tasks easily</p>
+
+  <button class="add-user-btn" (click)="openForm()">
+    + Add User
+  </button>
+
+  @if(showForm()){
+    <app-add-user
+      (cancel)="closeForm()"
+      (add)="addUser($event)">
+    </app-add-user>
+  }
+</div>
